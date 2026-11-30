@@ -10,3 +10,5 @@ AoC-2023-cs/obj/
 data
 Data
 AoC-2022/*.inp
+
+AoC-2026-rust/target/
