@@ -27,7 +27,7 @@ mod day1;
 // mod day25;
 use std::{fs::File, io::Read};
 
-const FOCUS: bool = true;
+const FOCUS: bool = false;
 
 fn main() {
     if FOCUS {
