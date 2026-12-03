@@ -1,8 +1,9 @@
 mod aoc;
 mod common;
+mod grid;
 mod day1;
 mod day2;
-// mod day3;
+mod day3;
 // mod day4;
 // mod day5;
 // mod day6;
@@ -35,6 +36,7 @@ fn main() {
     } else {
         run_day(day1::Day1, 100);
         run_day(day2::Day2, 100);
+        run_day(day3::Day3, 10);
     }
 }
 

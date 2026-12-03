@@ -34,15 +34,15 @@ impl AocSolution for Day2 {
                 map
             });
 
-        let mut lastIndex = 0;
+        let mut last_index = 0;
         let mut p2: u32 = 0;
 
         for (i, c) in "rvbgyo".chars().enumerate() {
             let count = *char_counts.get(&c).unwrap_or(&0);
             if count > 0 {
                 p2 += (count - 1) * 6;
-                p2 += 6 - (i - lastIndex) as u32;
-                lastIndex = i;
+                p2 += 6 - (i - last_index) as u32;
+                last_index = i;
             }
         }
 

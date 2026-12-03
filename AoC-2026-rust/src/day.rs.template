@@ -1,8 +1,8 @@
 use crate::aoc::AocSolution;
 
-pub struct Day1;
+pub struct DayX;
 
-impl AocSolution for Day1 {
+impl AocSolution for DayY {
 
     fn data_path(&self) -> &str { "data/day1.txt" }
 
@@ -18,5 +18,16 @@ impl AocSolution for Day1 {
             .sum::<i32>();
 
         return (p1.to_string(), "".to_string());
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use crate::{aoc::AocSolution, day::Day};
+
+    #[test]
+    fn example1() {
+        let inp = "57".to_string();
+        assert_eq!(("186276".to_string(), "193050".to_string()), DayY.calculate(&inp));
     }
 }
