@@ -1,7 +1,7 @@
 mod aoc;
 mod common;
 mod day1;
-// mod day2;
+mod day2;
 // mod day3;
 // mod day4;
 // mod day5;
@@ -31,9 +31,10 @@ const FOCUS: bool = false;
 
 fn main() {
     if FOCUS {
-        run_day(day1::Day1, 1);
+        run_day(day2::Day2, 1);
     } else {
         run_day(day1::Day1, 100);
+        run_day(day2::Day2, 100);
     }
 }
 
