@@ -22,12 +22,23 @@ impl AocSolution for DayY {
 }
 
 #[cfg(test)]
-mod tests {
+mod p1tests {
     use crate::{aoc::AocSolution, day::Day};
 
     #[test]
     fn example1() {
         let inp = "57".to_string();
-        assert_eq!(("186276".to_string(), "193050".to_string()), DayY.calculate(&inp));
+        assert_eq!("186276".to_string(), DayY.calculate(&inp).0);
+    }
+}
+
+#[cfg(test)]
+mod p2tests {
+    use crate::{aoc::AocSolution, day::Day};
+
+    #[test]
+    fn example1() {
+        let inp = "57".to_string();
+        assert_eq!("186276".to_string(), DayY.calculate(&inp).1);
     }
 }
