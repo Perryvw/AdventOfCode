@@ -5,8 +5,7 @@ mod day1;
 mod day2;
 mod day3;
 mod day4;
-// mod day4;
-// mod day5;
+mod day5;
 // mod day6;
 // mod day7;
 // mod day8;
@@ -39,6 +38,7 @@ fn main() {
         run_day(day2::Day2, 100);
         run_day(day3::Day3, 10);
         run_day(day4::Day4, 100);
+        run_day(day5::Day5, 100);
     }
 }
 
