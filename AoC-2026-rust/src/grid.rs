@@ -22,8 +22,31 @@ impl<'a> Grid<'a> {
         return Some(self.cells.as_bytes()[y * (self.width + 1) + x] as char);
     }
 
+    pub fn neighbours(&self, x: usize, y: usize) -> impl Iterator<Item=(usize, usize)> {
+        [
+            x.checked_sub(1).map(|x| (x, y)),
+            x.checked_add(1).map(|x| (x, y)),
+            y.checked_sub(1).map(|y| (x, y)),
+            y.checked_add(1).map(|y| (x, y)),
+        ]
+        .into_iter()
+        .flatten()
+        .filter(move |&(px, py)| px < self.width && py < self.height)
+    }
+
     pub fn iter(&self) -> GridIterator<'_, 'a> {
         GridIterator{ index: 0, grid: self }
+    }
+
+    pub fn to_string(&self) -> String {
+        let mut result = String::new();
+        for y in 0..self.height {
+            for x in 0..self.width {
+                result.push(self.at(x, y).unwrap());
+            }
+            result.push('\n');
+        }
+        return result;
     }
 }
 

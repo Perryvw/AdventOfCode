@@ -1,14 +1,54 @@
 #![allow(dead_code)]
 
-#[derive(PartialEq, Eq, Hash, Debug)]
-pub struct Point {
-    pub x: usize,
-    pub y: usize,
-}
+use std::ops::{Add, Div, Sub};
 
-impl std::fmt::Display for Point {
+#[derive(PartialEq, Eq, Hash, Debug, Copy, Clone)]
+pub struct Point<T = usize> {
+    pub x: T,
+    pub y: T,
+}
+pub type Offset = Point<i64>;
+
+impl<T: std::fmt::Display> std::fmt::Display for Point<T> {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{},{}", self.x, self.y)
+    }
+}
+
+impl<T: Sub<Output = T>> Sub for Point<T> {
+    type Output = Point<T>;
+
+    fn sub(self, rhs: Self) -> Self::Output {
+        Point {
+            x: self.x - rhs.x,
+            y: self.y - rhs.y,
+        }
+    }
+}
+
+impl<T: Add<Output = T>> Add for Point<T> {
+    type Output = Point<T>;
+
+    fn add(self, rhs: Self) -> Self::Output {
+        Point {
+            x: self.x + rhs.x,
+            y: self.y + rhs.y,
+        }
+    }
+}
+
+impl<T, Rhs> Div<Rhs> for Point<T>
+where
+    T: Div<Rhs, Output = T>,
+    Rhs: Copy,
+{
+    type Output = Point<T>;
+
+    fn div(self, rhs: Rhs) -> Self::Output {
+        Point {
+            x: self.x / rhs,
+            y: self.y / rhs,
+        }
     }
 }
 
