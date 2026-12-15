@@ -14,7 +14,7 @@ impl AocSolution for Day6 {
         "data/day6.txt"
     }
 
-    fn calculate(&self, input: &String) -> (String, String) {
+    fn calculate(&self, input: &str) -> (String, String) {
         let adjacency_list = parse_adjacency_list(input);
 
         let p1 = calc_p1(&adjacency_list);

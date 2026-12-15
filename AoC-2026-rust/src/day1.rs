@@ -9,7 +9,7 @@ impl AocSolution for Day1 {
     
     fn data_path(&self) -> &str { "data/day1.txt" }
 
-    fn calculate(&self, input: &String) -> (String, String) {
+    fn calculate(&self, input: &str) -> (String, String) {
         let nums: Vec<i32> = input
             .lines()
             .map(|line| line.parse::<i32>().unwrap())

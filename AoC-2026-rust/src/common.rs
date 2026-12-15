@@ -1,6 +1,6 @@
 #![allow(dead_code)]
 
-use std::ops::{Add, Div, Sub};
+use std::ops::{Add, Div, Mul, Sub};
 
 #[derive(PartialEq, Eq, Hash, Debug, Copy, Clone)]
 pub struct Point<T = usize> {
@@ -33,6 +33,21 @@ impl<T: Add<Output = T>> Add for Point<T> {
         Point {
             x: self.x + rhs.x,
             y: self.y + rhs.y,
+        }
+    }
+}
+
+impl<T, Rhs> Mul<Rhs> for Point<T>
+where
+    T: Mul<Rhs, Output = T>,
+    Rhs: Copy,
+{
+    type Output = Point<T>;
+
+    fn mul(self, rhs: Rhs) -> Self::Output {
+        Point {
+            x: self.x * rhs,
+            y: self.y * rhs,
         }
     }
 }

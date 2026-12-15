@@ -12,7 +12,7 @@ impl AocSolution for Day10 {
         "data/day10.txt"
     }
 
-    fn calculate(&self, input: &String) -> (String, String) {
+    fn calculate(&self, input: &str) -> (String, String) {
         let grids: Vec<Grid> = input.split("\n\n").map(Grid::from_string).collect();
 
         let map_robot_goals: Vec<Vec<(RobotPos, usize)>> = grids.iter().map(route_robots).collect();

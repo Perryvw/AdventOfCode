@@ -9,7 +9,7 @@ impl AocSolution for Day2 {
         "data/day2.txt"
     }
 
-    fn calculate(&self, input: &String) -> (String, String) {
+    fn calculate(&self, input: &str) -> (String, String) {
         let pattern = "roygbv";
 
         // p1

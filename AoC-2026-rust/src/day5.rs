@@ -18,7 +18,7 @@ impl AocSolution for Day5 {
         "data/day1.txt"
     }
 
-    fn calculate(&self, _: &String) -> (String, String) {
+    fn calculate(&self, _: &str) -> (String, String) {
         // input: [*7] [*9] [bksp] [0->9] [/3] [1->9] [oct] [3] [5]
         let buttons = [
             MicrowaveButton::Multiply(7),

@@ -9,7 +9,7 @@ impl AocSolution for Day3 {
         "data/day3.txt"
     }
 
-    fn calculate(&self, input: &String) -> (String, String) {
+    fn calculate(&self, input: &str) -> (String, String) {
         let grid = Grid::from_string(input);
 
         // P1

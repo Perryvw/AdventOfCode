@@ -1,31 +1,19 @@
 mod aoc;
 mod common;
 mod day1;
+//mod day10;
+//mod day11;
+mod day12;
 mod day2;
 mod day3;
 mod day4;
 mod day5;
 mod day6;
+mod day7;
+mod day8;
+//mod day9;
 mod grid;
-// mod day7;
-// mod day8;
-// mod day9;
-// mod day10;
-// mod day11;
-// mod day12;
-// mod day13;
-// mod day14;
-// mod day15;
-// mod day16;
-// mod day17;
-// mod day18;
-// mod day19;
-// mod day20;
-// mod day21;
-// mod day22;
-// mod day23;
-// mod day24;
-// mod day25;
+mod mutable_grid;
 use std::{fs::File, io::Read};
 
 fn main() {
@@ -35,6 +23,12 @@ fn main() {
     run_day(day4::Day4, 100);
     run_day(day5::Day5, 100);
     run_day(day6::Day6, 100);
+    run_day(day7::Day7, 10);
+    run_day(day8::Day8, 100);
+    //run_day(day9::Day9, 10);
+    //run_day(day10::Day10, 1); // takes 35s
+    //run_day(day11::Day11, 10);
+    // run_day(day12::Day12, 10);
 }
 
 fn run_day<T: aoc::AocSolution>(answer: T, repetitions: u16) -> f64 {

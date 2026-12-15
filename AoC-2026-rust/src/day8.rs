@@ -7,7 +7,7 @@ impl AocSolution for Day8 {
         "data/day1.txt"
     }
 
-    fn calculate(&self, input: &String) -> (String, String) {
+    fn calculate(&self, _input: &str) -> (String, String) {
         let p1 = password("cnksbfmp", 1315, 16);
         let p2 = password("cnksbfmp", 1315 + 100000000000000, 16);
 

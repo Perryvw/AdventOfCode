@@ -6,14 +6,14 @@ impl AocSolution for Day4 {
 
     fn data_path(&self) -> &str { "data/day4.txt" }
 
-    fn calculate(&self, input: &String) -> (String, String) {
+    fn calculate(&self, input: &str) -> (String, String) {
 
         let p1: usize = input
             .lines()
             .map(min_instructions)
             .sum();
 
-        let mut p2_inp = input.clone();
+        let mut p2_inp = String::from(input);
         p2_inp.retain(|c| !c.is_whitespace());
         let p2 = min_instructions(&p2_inp);
 
