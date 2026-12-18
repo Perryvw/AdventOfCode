@@ -28,7 +28,7 @@ fn main() {
     //run_day(day9::Day9, 10);
     //run_day(day10::Day10, 1); // takes 35s
     //run_day(day11::Day11, 10);
-    // run_day(day12::Day12, 10);
+    run_day(day12::Day12, 10);
 }
 
 fn run_day<T: aoc::AocSolution>(answer: T, repetitions: u16) -> f64 {

@@ -68,3 +68,21 @@ impl<'grid, 'data> Iterator for GridIterator<'grid, 'data> {
         return Some((self.grid.at(x, y).unwrap(), (x, y)));
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use crate::grid::Grid;
+
+    #[test]
+    fn neighbours() {
+        let inp = "123
+456
+789".to_string();
+        let grid = Grid::from_string(&inp);
+
+        assert_eq!(vec![(1,0),(0,1)], grid.neighbours(0, 0).collect::<Vec<(usize, usize)>>());
+        assert_eq!(vec![(1,2),(2,1)], grid.neighbours(2, 2).collect::<Vec<(usize, usize)>>());
+        assert_eq!(vec![(0,1),(2,1),(1,0),(1,2)], grid.neighbours(1, 1).collect::<Vec<(usize, usize)>>());
+    }
+}
+
