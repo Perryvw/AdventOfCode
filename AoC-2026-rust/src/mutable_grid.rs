@@ -1,3 +1,4 @@
+#[derive(Clone)]
 pub struct MutableGrid<T> {
     pub width: usize,
     pub height: usize,

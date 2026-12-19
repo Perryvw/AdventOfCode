@@ -1,7 +1,7 @@
 mod aoc;
 mod common;
 mod day1;
-//mod day10;
+mod day10;
 //mod day11;
 mod day12;
 mod day2;
@@ -11,7 +11,7 @@ mod day5;
 mod day6;
 mod day7;
 mod day8;
-//mod day9;
+mod day9;
 mod grid;
 mod mutable_grid;
 use std::{fs::File, io::Read};
@@ -25,7 +25,7 @@ fn main() {
     run_day(day6::Day6, 100);
     run_day(day7::Day7, 10);
     run_day(day8::Day8, 100);
-    //run_day(day9::Day9, 10);
+    // run_day(day9::Day9, 2); // takes 60s
     //run_day(day10::Day10, 1); // takes 35s
     //run_day(day11::Day11, 10);
     run_day(day12::Day12, 10);
